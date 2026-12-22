@@ -178,7 +178,7 @@ table.tab tr:hover td{background:#F7FAFC}
     </div>
     <div class="login-aviso" id="login-aviso">Palavra-passe incorreta. Tente novamente.</div>
     <form id="form-login">
-      <div class="campo"><label>Utilizador</label><select id="login-usuario"></select></div>
+      <div class="campo"><label>Utilizador</label><input type="text" id="login-usuario" name="usuario" placeholder="Escreva o nome do utilizador" autocomplete="username" required></div>
       <div class="campo"><label>PIN / palavra-passe</label><input type="password" id="login-senha" required autocomplete="current-password"></div>
       <button type="submit" class="b b-cobre" style="width:100%;justify-content:center;padding:11px">Entrar no sistema</button>
     </form>
@@ -304,7 +304,7 @@ function prodPorId(id){return p(id,'produtos');}
 var EM_DEFAULT='ems2026';
 function desbloquear(){sessionStorage.setItem('ems_sess','1');$('login-ov').style.display='none';$('app').hidden=false;carregar();var uA=usuarioAtual();var cu=$('chip-user');if(cu)cu.textContent=uA?(uA.nome+' · '+uA.perfil):'';document.querySelectorAll('.nav-item').forEach(function(b){b.style.display=podeAceder(b.dataset.secao)?'':'none';});navigate('dashboard');}
 function iniciarSessao(){if(sessionStorage.getItem('ems_sess')==='1')desbloquear();}
-$('form-login').addEventListener('submit',function(ev){ev.preventDefault();carregar();var us=db.usuarios||[];var sel=$('login-usuario');var u=us.find(function(x){return x.id===sel.value;})||us[0];if(!u){$('login-aviso').textContent='Nenhum utilizador configurado.';$('login-aviso').style.display='block';return;}if(u.ativo===false){$('login-aviso').textContent='Este utilizador está inativo.';$('login-aviso').style.display='block';return;}var tentativa=($('login-senha').value||'').trim();if(!tentativa){$('login-aviso').textContent='Escreva o PIN / palavra-passe.';$('login-aviso').style.display='block';return;}
+$('form-login').addEventListener('submit',function(ev){ev.preventDefault();carregar();var us=db.usuarios||[];var nomeDigitado=String($('login-usuario').value||'').trim();var u=us.find(function(x){return String(x.nome||'').trim().toLocaleLowerCase('pt')===nomeDigitado.toLocaleLowerCase('pt');});if(!u&&us.length===1&&!nomeDigitado)u=us[0];if(!u){$('login-aviso').textContent='Utilizador não encontrado. Verifique o nome ou peça ao administrador para confirmar o cadastro.';$('login-aviso').style.display='block';return;}if(u.ativo===false){$('login-aviso').textContent='Este utilizador está inativo.';$('login-aviso').style.display='block';return;}var tentativa=($('login-senha').value||'').trim();if(!tentativa){$('login-aviso').textContent='Escreva o PIN / palavra-passe.';$('login-aviso').style.display='block';return;}
 if(SRV.on){srvLogin(tentativa).then(function(j){db=ensureShape(j.db);try{localStorage.setItem(LS,JSON.stringify(db));}catch(e){}sessionStorage.setItem('ems_user',JSON.stringify(j.user||{nome:'Administrador',perfil:'admin'}));$('login-aviso').style.display='none';$('login-senha').value='';auditar('login','Sessão iniciada (servidor central)');desbloquear();}).catch(function(er){$('login-aviso').textContent=er.message||'PIN / palavra-passe incorreto.';$('login-aviso').style.display='block';});return;}sha(tentativa).then(function(h){var refs=[];if(u.pinHash)refs.push(u.pinHash);if(db.config.senhaHash)refs.push(db.config.senhaHash);return Promise.all([sha(EM_DEFAULT),sha(EM_DEFAULT.toUpperCase())]).then(function(a){refs=refs.concat(a);if(refs.indexOf(h)>=0){$('login-aviso').style.display='none';$('login-senha').value='';sessionStorage.setItem('ems_user',JSON.stringify(u));auditar('login','Sessão iniciada — '+u.nome);guardar();desbloquear();}else{$('login-aviso').textContent='PIN / palavra-passe incorreto.';$('login-aviso').style.display='block';}});});});
 $('btn-sair').addEventListener('click',function(){sessionStorage.removeItem('ems_sess');location.reload();});
 $('btn-menu').addEventListener('click',function(){$('sb').classList.toggle('aberta');});
@@ -1040,7 +1040,7 @@ function srvLogin(senha){return fetch('/api/auth/login',{method:'POST',headers:{
 function srvPush(){if(!SRV.on||!SRV.token||!db)return;try{fetch('/api/db',{method:'POST',headers:{'Content-Type':'application/json','Authorization':'Bearer '+SRV.token},body:JSON.stringify({data:db})}).then(function(r){if(!r.ok)throw 0;}).catch(function(){toast('Servidor indisponível — dados guardados só neste aparelho.','aviso');});}catch(e){}}
 srvHealth();
 if(!db.config.senhaHash){var lh=$('login-hint');if(lh)lh.style.display='block';}
-(function(){var us=(db.usuarios||[]);var sel=$('login-usuario');if(sel)sel.innerHTML=us.map(function(u){return '<option value="'+u.id+'">'+esc(u.nome)+' ('+esc(u.perfil)+')</option>';}).join('');})();
+(function(){var us=(db.usuarios||[]);var campo=$('login-usuario');if(campo&&us.length===1)campo.value=us[0].nome||'';})();
 $('chip-data').textContent=dataBR(hojeISO());
 iniciarSessao();
 })(window);
