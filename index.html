@@ -166,6 +166,51 @@ table.tab tr:hover td{background:#F7FAFC}
 #itens-compra .item-linha{grid-template-columns:minmax(120px,1.2fr) minmax(85px,.8fr) minmax(120px,1.2fr) 60px minmax(90px,.9fr) 75px minmax(90px,.9fr) 30px}
 }
 @media (max-width:720px){.grid.g2{grid-template-columns:1fr}.painel-3{grid-template-columns:1fr}.fgrid{grid-template-columns:1fr 1fr}.kpi-linha{flex-wrap:wrap;gap:10px}.qs-btn{display:none!important}#conteudo{padding:12px}.b{padding:8px 12px;font-size:13px}}
+
+/* ---------- Tema azul e amarelo em toda a interface ---------- */
+:root{
+  --tinta:#071A9B; --tinta2:#1029C7; --tinta3:#06116F;
+  --papel:#EAF0FF; --tela:#FFFFFF; --fio:#B9C8F4; --fio2:#D9E1FA;
+  --cobre:#1028D8; --cobre2:#071A9B; --sol:#F0E500; --sol2:#FFF52B;
+  --azul:#1028D8; --azul2:#E4E9FF;
+  --texto:#101A45; --suave:#53618B;
+}
+body{background:linear-gradient(135deg,#0719A8 0%,#1028D8 43%,#DCDC00 43.2%,#F0E500 57%,#1028D8 57.2%,#06137E 100%);background-attachment:fixed}
+.login-ov{background:linear-gradient(145deg,#06137E 0%,#1028D8 68%,#DCDC00 100%)}
+.login-card,.card,.modal{border-color:#D6DEFF}
+.login-card,.modal{border-top:6px solid var(--sol)}
+.login-logo,.sb-logo{background:var(--sol);color:#071A9B}
+.sb{background:linear-gradient(180deg,#071A9B 0%,#1028D8 100%);color:#F2F4FF}
+.sb-marca{border-bottom-color:rgba(255,255,255,.2)}
+.sb-marca span,.sb-rodape{color:#D5DCFF}
+.nav-item{color:#E0E6FF}
+.nav-item:hover{background:rgba(240,229,0,.16);color:#fff}
+.nav-item.ativo{background:#F0E500;color:#071A9B;border-left-color:#fff;font-weight:800}
+.topbar{background:#1028D8;color:#fff;border-bottom:3px solid var(--sol)}
+.topbar h1,.topbar .sub{color:#fff}
+.topbar .chip{background:#F0E500;border-color:#F0E500;color:#071A9B;font-weight:700}
+.btn-menu{color:#fff;border-color:rgba(255,255,255,.55)}
+.conteudo{background:rgba(235,240,255,.88);border-left:3px solid rgba(240,229,0,.9);border-right:3px solid rgba(240,229,0,.9);min-height:calc(100vh - 64px)}
+.card{background:linear-gradient(145deg,#fff 0%,#F2F5FF 100%);border:1.5px solid #AEBFF5;box-shadow:0 5px 16px rgba(7,26,155,.09)}
+.card-t h3,.modal-c h3,.topbar h1{color:var(--tinta)}
+.card-t h3::after{background:var(--sol);height:4px;width:42px}
+.painel{background:#071A9B;border-color:var(--sol)}
+.disj{background:#1028D8;border-left-color:var(--sol)}
+.b{border-color:#AEBFF5}
+.b-cobre,.b-escuro{background:#1028D8;border-color:#1028D8;color:#fff}
+.b-cobre:hover{background:#071A9B}
+.b-verde{background:#1028D8;border-color:#1028D8}
+.b-fantasma{color:#1028D8}
+.campo input,.campo select,.campo textarea,.busca,.item-linha select,.item-linha input{border-color:#B9C8F4;background:#fff}
+.campo input:focus,.campo select:focus,.campo textarea:focus,.busca:focus{border-color:#1028D8;box-shadow:0 0 0 3px rgba(16,40,216,.12)}
+table.tab th{background:#E4E9FF;color:#071A9B;border-bottom:2px solid #F0E500}
+table.tab tr:hover td{background:#F0F3FF}
+.badge.bl,.info-caixa{background:#E4E9FF;border-color:#B9C8F4;color:#1028D8}
+.modal{border-top-color:#F0E500}
+.modal-c{background:#EAF0FF}
+.linha-resumo.tot{border-top-color:#F0E500;color:#071A9B}
+.toast{background:#071A9B;border-left:4px solid #F0E500}
+
 </style>
 </head>
 <body>
